@@ -4,13 +4,17 @@
 
 ## Install
 
-Clone the repo into your Claude skills folder:
+Clone it into the shared agent skills folder, so any agent that reads `~/.agents/skills/` picks it up:
 
 ```bash
-git clone https://github.com/RomanticTinkerer/workingovertime ~/.claude/skills/workingovertime
+git clone https://github.com/RomanticTinkerer/workingovertime ~/.agents/skills/workingovertime
 ```
 
-If your harness reads `~/.agents/skills/` instead, clone or symlink the same folder to `~/.agents/skills/workingovertime`.
+Claude Code only reads `~/.claude/skills/`, so link it there too:
+
+```bash
+mkdir -p ~/.claude/skills && ln -s ../../.agents/skills/workingovertime ~/.claude/skills/workingovertime
+```
 
 ## First run
 
